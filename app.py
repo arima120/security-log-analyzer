@@ -20,6 +20,7 @@ def demo():
     return events
 
 st.set_page_config(page_title="Security Log Analyzer 2.0",page_icon="🛡️",layout="wide")
+st.markdown("**SOC Toolkit** · [Incident Operations](https://cyber-incident-management-api-rbkq.onrender.com/) · [Phishing detector](https://arima120-ai-phishing-detector.streamlit.app/) · [Portfolio](https://github.com/arima120)")
 st.title("Security Operations Dashboard")
 st.caption("Security Log Analyzer 2.0 • Offline authentication monitoring")
 st.warning("Educational SOC prototype. Upload synthetic data only. Alerts require analyst review.")
