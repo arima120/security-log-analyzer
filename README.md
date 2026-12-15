@@ -27,3 +27,17 @@ python -m streamlit run app.py
 Heuristic alerts require analyst review. Password spraying cannot be confirmed without additional evidence; shared IPs and legitimate authentication errors may trigger alerts. No distributed correlation, SIEM integration, streaming ingestion or production-grade validation. Severity is a demonstration policy, not a verified incident assessment. Use synthetic data only in the public demo.
 
 AI-assisted learning project.
+
+## Application preview
+
+### Dashboard
+![Dashboard](soc-overview.png)
+
+### Activity charts
+![Activity charts](soc-charts.png)
+
+### Alert investigation
+![Alert investigation](soc-alerts.png)
+
+### Detection rules
+![Detection rules](soc-rules.png)
