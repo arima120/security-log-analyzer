@@ -16,3 +16,12 @@ The synthetic sample produces one alert after five failures within five minutes.
 Offline batch processing; no SIEM integration, distributed attack correlation or production-grade input validation.
 
 AI-assisted learning project using synthetic data.
+
+## Interactive web demo
+
+```bash
+python -m pip install -r requirements-ui.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit. The interface runs locally; it is not a hosted service.
