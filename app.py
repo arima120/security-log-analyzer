@@ -39,7 +39,7 @@ try:
     cols=st.columns(4)
     for col,label,value in zip(cols,["Events","Alerts","Critical alerts","Suspicious IPs"],[len(events),len(alerts),sum(a["severity"]=="critical" for a in alerts),len({a["ip"] for a in alerts})]):
         col.metric(label,value)
-    overview,investigate,method=st.tabs(["Overview","Alert investigation","Detection rules"])
+    overview,investigate,entities,method=st.tabs(["Overview","Alert investigation","Entity explorer","Detection rules"])
     with overview:
         st.subheader("Authentication activity (UTC)")
         if events:
@@ -57,6 +57,29 @@ try:
         st.dataframe(filtered,hide_index=True)
         if not filtered: st.info("No matching alerts.")
         st.download_button("Export filtered alerts (JSON)",json.dumps(filtered,indent=2),"alerts.json","application/json")
+    with entities:
+        st.subheader("Investigate an IP or account")
+        if events:
+            entity_df=pd.DataFrame(events)
+            entity_df["user"]=entity_df.get("user",pd.Series("",index=entity_df.index)).fillna("").astype(str)
+            entity_df["timestamp"]=pd.to_datetime(entity_df["timestamp"],utc=True,format="mixed")
+            dimension=st.radio("Investigate by",["ip","user"],horizontal=True)
+            options=sorted(str(x) for x in entity_df[dimension].unique() if x)
+            if options:
+                selected=st.selectbox("Entity",options)
+                subset=entity_df[entity_df[dimension].astype(str)==selected].sort_values("timestamp")
+                a,b,c=st.columns(3)
+                a.metric("Entity events",len(subset))
+                b.metric("Failed logins",int((subset.status=="failed").sum()))
+                c.metric("Successful logins",int((subset.status=="success").sum()))
+                st.caption("Related alerts match the selected entity exactly; IP-level spraying alerts may not identify an account.")
+                st.dataframe([a for a in alerts if a.get(dimension)==selected],hide_index=True)
+                st.subheader("Event timeline (UTC)")
+                st.dataframe(subset,hide_index=True)
+            else:
+                st.info("No identified entities.")
+        else:
+            st.info("No events available.")
     with method:
         st.markdown("**T1110.001:** repeated failures for an IP/account.\n\n**T1110.003:** failures across distinct accounts from one IP (possible spraying).\n\n**T1078:** successful login after repeated failures for the same IP/account (possible valid-account abuse).\n\nThese heuristics cannot confirm attacks. Missing user fields support only generic repeated-failure detection. Input fields: timestamp (ISO 8601 with timezone), ip, status (failed/success), optional user.")
 except (ValueError,KeyError,TypeError,AttributeError) as exc:
