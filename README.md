@@ -1,5 +1,9 @@
 # Security Log Analyzer
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://arima120-security-log-analyzer.streamlit.app/)
+
+Try the interactive application in your browser. Use synthetic data only.
+
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 
 A defensive security portfolio prototype that detects repeated authentication failures per IP using a sliding time window.
