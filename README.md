@@ -1,35 +1,29 @@
-# Security Log Analyzer
+# Security Log Analyzer 2.0
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://arima120-security-log-analyzer.streamlit.app/)
 
-Try the interactive application in your browser. Use synthetic data only.
+Defensive SOC portfolio prototype for offline authentication monitoring.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
+## Features
+- Sliding-window detection with configurable threshold and duration.
+- Account-aware brute-force detection (MITRE ATT&CK T1110.001).
+- Possible password spraying across distinct accounts (T1110.003).
+- Successful authentication after repeated failures (possible T1078).
+- Severity, IP filters, activity charts and JSON alert export.
+- CSV and JSON input in the dashboard.
 
-A defensive security portfolio prototype that detects repeated authentication failures per IP using a sliding time window.
+## Input
+Fields: timestamp (timezone-aware ISO 8601), ip, status (failed or success), optional user. Missing users support generic repeated-failure detection only. The built-in dashboard demo uses synthetic events and documentation-range IPs.
 
 ## Run
 ```bash
+python -m pip install -r requirements.txt
 python analyzer.py sample.json
 python -m unittest -v
-```
-
-The synthetic sample produces one alert after five failures within five minutes. Alerts are indicators for analyst review, not proof of compromise. Input is a JSON array with timezone-aware ISO timestamps, IP addresses and status fields. No external dependencies.
-
-## Limitations
-Offline batch processing; no SIEM integration, distributed attack correlation or production-grade input validation.
-
-AI-assisted learning project using synthetic data.
-
-## Interactive web demo
-
-```bash
-python -m pip install -r requirements-ui.txt
 python -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. The interface runs locally; it is not a hosted service.
+## Limitations
+Heuristic alerts require analyst review. Password spraying cannot be confirmed without additional evidence; shared IPs and legitimate authentication errors may trigger alerts. No distributed correlation, SIEM integration, streaming ingestion or production-grade validation. Severity is a demonstration policy, not a verified incident assessment. Use synthetic data only in the public demo.
 
-## Application preview
-
-![Screenshot of security log analyzer](security-log-analyzer.png)
+AI-assisted learning project.
