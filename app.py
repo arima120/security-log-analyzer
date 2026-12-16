@@ -44,7 +44,7 @@ try:
         st.subheader("Authentication activity (UTC)")
         if events:
             df=pd.DataFrame(events)
-            df["minute"]=pd.to_datetime(df["timestamp"],utc=True,format="mixed").dt.floor("min")
+            df["minute"]=pd.to_datetime(df["timestamp"],utc=True).dt.floor("min")
             st.line_chart(df.groupby(["minute","status"]).size().unstack(fill_value=0))
             st.dataframe(df.drop(columns=["minute"]),hide_index=True)
         if alerts:
@@ -62,7 +62,7 @@ try:
         if events:
             entity_df=pd.DataFrame(events)
             entity_df["user"]=entity_df.get("user",pd.Series("",index=entity_df.index)).fillna("").astype(str)
-            entity_df["timestamp"]=pd.to_datetime(entity_df["timestamp"],utc=True,format="mixed")
+            entity_df["timestamp"]=pd.to_datetime(entity_df["timestamp"],utc=True)
             dimension=st.radio("Investigate by",["ip","user"],horizontal=True)
             options=sorted(str(x) for x in entity_df[dimension].unique() if x)
             if options:
